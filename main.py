@@ -1,5 +1,9 @@
 import os
 
+# Seven-Day Desk-Break Plan: one gentle, equipment-free routine per day,
+# each 5 minutes or less, done at the desk (seated or standing, no floor
+# work). Each day pairs a small stretch set with a slow breathing reset.
+
 PLAN = "\n".join([
     "SEVEN-DAY DESK-BREAK PLAN: 5 min a day, no equipment, at your desk.",
     "MON 9:30 AM - Eyes & neck: look 20 ft away for 20 sec, x3. Tilt right ear to shoulder, hold 10 sec, then left, x2 each. Breathe 4 in, 6 out, x4.",
@@ -14,6 +18,7 @@ PLAN = "\n".join([
 
 def main():
     os.makedirs("/output", exist_ok=True)
+    assert 1 <= len(PLAN) <= 1000, "plan text out of range"
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(PLAN)
 
